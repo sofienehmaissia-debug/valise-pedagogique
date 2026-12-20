@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d36">
+<title>الحقيبة البيداغوجية | فضاء السنة التحضيرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#183d36;--muted:#63766d;--cream:#f6f1e6;--paper:#fffdf7;--gold:#d9a441;--mint:#dcebe1;--line:#e5dfd1;--shadow:0 22px 65px #173e3420}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+.topbar{height:72px;padding:0 clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;background:#fffdf7eF;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.15rem}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--ink);color:#f7e7bc;display:grid;place-items:center;font-size:23px}
+.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#fffdf7;border-radius:999px;padding:9px 15px;color:var(--ink);font-weight:700}.pill.primary{background:var(--ink);color:white;border-color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:36px 22px 80px}.hero{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:35px;padding:24px 2px 36px}
+.eyebrow{color:#9a7028;font-weight:800;letter-spacing:.04em}.hero h1{font-size:clamp(2rem,4vw,3.7rem);line-height:1.16;margin:12px 0}.hero p{font-size:1.18rem;line-height:1.9;color:var(--muted);max-width:580px;margin:0 0 20px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:105px}.stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.88rem}
+.hero-art{min-height:300px;border-radius:32px;background:linear-gradient(145deg,#dcebe1,#f1e5c8);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff9c;border-radius:50%;width:270px;height:270px}.hero-art:after{width:360px;height:360px}
+.suitcase{width:230px;height:170px;background:linear-gradient(135deg,#a96c3e,#80502f);border:7px solid #5c3927;border-radius:23px;position:relative;box-shadow:0 24px 35px #53351e45;transform:rotate(-7deg);z-index:1;transition:.5s}
+.suitcase:before{content:"";position:absolute;width:76px;height:25px;border:7px solid #5c3927;border-bottom:0;border-radius:14px 14px 0 0;top:-32px;left:70px}
+.suitcase:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#f4d58e;font-size:54px;text-shadow:0 2px #55351f}
+.suitcase.open{transform:rotate(0) translateY(-8px) scale(1.05);border-radius:20px 20px 8px 8px}
+.hero-art.open .suitcase:after{content:"✧  ✦  ✧";font-size:36px}
+.open-cta{position:absolute;bottom:19px;z-index:2;border:0;border-radius:999px;padding:11px 20px;background:var(--ink);color:white;font-weight:800;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:10px 0 18px}.section-head h2{margin:0;font-size:1.8rem}.section-head p{margin:4px 0 0;color:var(--muted)}
+.search{width:min(340px,100%);border:1px solid var(--line);background:#fffdf7;border-radius:14px;padding:12px 16px;outline:none}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.book{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:18px;text-align:right;min-height:185px;box-shadow:0 7px 22px #173e3408;transition:.2s;position:relative;overflow:hidden}
+.book:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.book:before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:var(--book-color,#d9a441)}
+.book-icon{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--book-color,#d9a441) 16%,white);display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.book h3{font-size:1.15rem;margin:0 0 7px}.book p{margin:0;color:var(--muted);font-size:.93rem}.book-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.reader{display:none;position:fixed;inset:0;background:#102c26a8;backdrop-filter:blur(8px);z-index:30;padding:20px;overflow:auto}.reader.show{display:block}
+.reader-panel{max-width:1120px;min-height:calc(100vh - 40px);margin:auto;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 30px 100px #0004}
+.reader-head{padding:22px 26px;background:var(--ink);color:white;display:flex;justify-content:space-between;align-items:center;gap:12px}.reader-head h2{margin:0;font-size:1.45rem}.close{border:1px solid #ffffff66;background:#ffffff16;color:white;border-radius:50%;width:40px;height:40px;font-size:22px}
+.reader-body{display:grid;grid-template-columns:260px 1fr;min-height:600px}.side{background:#f2eee3;padding:20px;border-left:1px solid var(--line)}.side h3{margin:0 0 14px}.section-btn{display:block;width:100%;text-align:right;border:0;background:transparent;border-radius:12px;padding:12px;margin:4px 0;color:var(--ink);font-weight:700}.section-btn.active,.section-btn:hover{background:white;box-shadow:0 4px 15px #173e3410}
+.content{padding:24px;min-width:0}.content-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.content-top h3{margin:0;font-size:1.4rem}.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.resource{border:1px solid var(--line);border-radius:17px;background:white;overflow:hidden;text-align:right;padding:0;min-width:0;transition:.2s}.resource:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.thumb{height:112px;background:#e9eee8;display:grid;place-items:center;font-size:38px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.resource strong{display:block;padding:12px 13px 4px;font-size:.98rem;line-height:1.5}.resource small{display:block;padding:0 13px 13px;color:var(--muted)}
+.remark{white-space:pre-wrap;background:#f5f0e5;border-right:4px solid var(--gold);border-radius:12px;padding:15px 17px;margin:0 0 18px;line-height:1.9;color:#43564e}
+.viewer{position:fixed;inset:0;z-index:50;background:#0b1714eF;display:none;align-items:center;justify-content:center;padding:20px}.viewer.show{display:flex}.viewer-box{width:min(1000px,96vw);height:min(88vh,900px);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.viewer-bar{padding:12px 16px;background:var(--ink);color:white;display:flex;justify-content:space-between;align-items:center}.viewer-content{flex:1;min-height:0;display:grid;place-items:center;background:#f6f6f2}.viewer-content img{max-width:100%;max-height:100%;object-fit:contain}.viewer-content iframe,.viewer-content video{width:100%;height:100%;border:0}
+.empty{padding:35px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:26px;border-top:1px solid var(--line);font-size:.9rem}
+.loading{padding:45px;text-align:center;color:var(--muted)}.error{background:#fff0ed;color:#9b3427;padding:20px;border-radius:16px;line-height:1.8}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:260px}.books{grid-template-columns:repeat(2,1fr)}.reader-body{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line)}.side-list{display:flex;gap:8px;overflow:auto}.section-btn{white-space:nowrap;width:auto;flex:0 0 auto}}
+@media(max-width:520px){.topbar{height:62px}.brand{font-size:.95rem}.top-actions .pill:not(.primary){display:none}main{padding:22px 14px 55px}.hero{padding-top:8px}.books{grid-template-columns:1fr 1fr;gap:10px}.book{padding:13px;min-height:165px}.book h3{font-size:1rem}.book p{font-size:.83rem}.reader{padding:7px}.reader-panel{min-height:calc(100vh - 14px);border-radius:18px}.reader-head{padding:16px}.content{padding:15px}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:90px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}}
+</style></head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="brandmark">✦</span><span>الحقيبة البيداغوجية <small style="display:block;color:#718078;font-size:.72rem;font-weight:600">فضاء السنة التحضيرية</small></span></div>
+ <div class="top-actions"><button class="pill" id="soundBtn" aria-label="الموسيقى">♫ الصوت</button><button class="pill primary" id="allBtn">استكشاف الحقيبة ←</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">مورد تربوي متكامل · السنة التحضيرية</div><h1>كلّ مواردك التربوية<br>في حقيبة واحدة.</h1><p>فضاء رقمي يجمع الأدلة والوثائق والأنشطة والمشاريع البيداغوجية، لتسهيل التخطيط والتعلّم ومرافقة الطفل في مرحلة الطفولة المبكرة.</p><div class="stats"><div class="stat"><b id="bookCount">—</b><span>دفاتر تربوية</span></div><div class="stat"><b id="sectionCount">—</b><span>أقسام ومواضيع</span></div><div class="stat"><b id="resourceCount">—</b><span>مورد متاح</span></div></div></div>
+  <div class="hero-art" id="heroArt"><div class="suitcase" id="suitcase"></div><button class="open-cta" id="openBag">افتح الحقيبة التربوية</button></div>
+ </section>
+ <section><div class="section-head"><div><h2>دفاترك البيداغوجية</h2><p>اختر دفتراً لعرض أقسامه وموارده</p></div><input class="search" id="search" placeholder="ابحث عن دفتر أو موضوع أو مورد…"></div><div id="books" class="books"><div class="loading">جارٍ تحميل محتويات الحقيبة…</div></div></section>
+</main>
+<footer>الحقيبة البيداغوجية للسنة التحضيرية · واجهة مطوّرة مع الحفاظ على بنية المحتوى الأصلي</footer>
+<div class="reader" id="reader"><div class="reader-panel"><div class="reader-head"><div><div style="opacity:.72;font-size:.85rem">دفتر بيداغوجي</div><h2 id="readerTitle">—</h2></div><button class="close" id="closeReader" aria-label="إغلاق">×</button></div><div class="reader-body"><aside class="side"><h3>محتويات الدفتر</h3><div class="side-list" id="sectionList"></div></aside><section class="content"><div class="content-top"><h3 id="sectionTitle">اختر قسماً</h3><span id="resourceMeta" style="color:var(--muted)"></span></div><div id="remark"></div><div class="resource-grid" id="resources"></div></section></div></div></div>
+<div class="viewer" id="viewer"><div class="viewer-box"><div class="viewer-bar"><strong id="viewerTitle">معاينة المورد</strong><button class="close" id="closeViewer">×</button></div><div class="viewer-content" id="viewerContent"></div></div></div>
+<script>
+const DATA_URL='https://raw.githubusercontent.com/MelikaChiha/-/main/data.json';
+const ASSET_BASE='https://melikachiha.github.io/-/';
+let data=null,currentBook=null,currentSection=0,allItems=[];
+const $=s=>document.querySelector(s);
+const icons={handshake:'🤝',book:'📘',heart:'💚',star:'⭐',music:'🎵',link:'🔗',default:'📚'};
+function asset(url){if(!url)return '';if(/^https?:\/\//i.test(url))return url;return ASSET_BASE+url.replace(/^\/+/,'')}
+function flatten(){allItems=[];(data?.notebooks||[]).forEach((b,bi)=>(b.sections||[]).forEach((s,si)=>(s.items||[]).forEach((it,ii)=>allItems.push({...it,book:b.title,section:s.title,bi,si,ii}))))}
+function renderBooks(filter=''){const host=$('#books');host.innerHTML='';const books=data?.notebooks||[];let shown=0;
+ books.forEach((b,i)=>{const matches=(b.title+' '+(b.sections||[]).map(s=>s.title+' '+(s.items||[]).map(x=>x.title).join(' ')).join(' ')).toLowerCase().includes(filter.toLowerCase());if(!matches)return;shown++;
+ const count=(b.sections||[]).reduce((n,s)=>n+(s.items||[]).length,0);const el=document.createElement('button');el.className='book';el.style.setProperty('--book-color',b.color||'#d9a441');el.innerHTML=`<div class="book-icon">${icons[b.icon]||icons.default}</div><h3>${esc(b.title)}</h3><p>${(b.sections||[]).length} أقسام لتنظيم المحتوى التربوي</p><div class="book-foot"><span>${count} مورد</span><b>استكشف ←</b></div>`;el.onclick=()=>openBook(i);host.append(el)});
+ if(!shown)host.innerHTML='<div class="empty">لا توجد نتائج مطابقة لبحثك.</div>'}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openBook(i){currentBook=data.notebooks[i];currentSection=0;$('#readerTitle').textContent=currentBook.title;$('#reader').classList.add('show');renderSections();renderSection()}
+function renderSections(){const list=$('#sectionList');list.innerHTML='';(currentBook.sections||[]).forEach((s,i)=>{const b=document.createElement('button');b.className='section-btn'+(i===currentSection?' active':'');b.textContent=s.title;b.onclick=()=>{currentSection=i;renderSections();renderSection()};list.append(b)})}
+function renderSection(){const s=currentBook.sections[currentSection];$('#sectionTitle').textContent=s.title;$('#resourceMeta').textContent=(s.items||[]).length+' مورد';$('#remark').innerHTML=s.remark&&s.remark.trim()!=='-'?`<div class="remark">${esc(s.remark)}</div>`:'';const host=$('#resources');host.innerHTML='';
+ (s.items||[]).forEach(it=>{const card=document.createElement('button');card.className='resource';let ico=it.type==='pdf'?'📄':it.type==='video'?'▶️':'🖼️';let thumb=it.type==='image'?`<img loading="lazy" src="${esc(asset(it.url))}" alt="">`:ico;card.innerHTML=`<div class="thumb">${thumb}</div><strong>${esc(it.title||'مورد تربوي')}</strong><small>${it.type==='pdf'?'وثيقة PDF':it.type==='video'?'فيديو':'صورة أو رابط'}</small>`;card.onclick=()=>showResource(it);host.append(card)});
+ if(!(s.items||[]).length&&!s.remark)host.innerHTML='<div class="empty">لا توجد موارد في هذا القسم حالياً.</div>'}
+function showResource(it){const url=asset(it.url);$('#viewerTitle').textContent=it.title||'معاينة المورد';const host=$('#viewerContent');host.innerHTML='';
+ if(it.type==='image'){const img=document.createElement('img');img.src=url;img.alt=it.title||'';host.append(img)}
+ else if(it.type==='video'){if(/youtube\.com|youtu\.be/.test(url)){let id='';try{const u=new URL(url);id=u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v')}catch{};const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;host.append(f)}else{const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;host.append(v)}}
+ else if(it.type==='pdf'){const f=document.createElement('iframe');f.src=url;host.append(f)}
+ else {const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='فتح المورد في نافذة جديدة';a.style.cssText='font-size:1.2rem;padding:24px';host.append(a)}
+ $('#viewer').classList.add('show')}
+function closeReader(){$('#reader').classList.remove('show')}
+function closeViewer(){const v=$('#viewer');v.classList.remove('show');$('#viewerContent').innerHTML=''}
+async function init(){try{const r=await fetch(DATA_URL,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();if(!Array.isArray(data.notebooks))throw Error('تنسيق البيانات غير متوقع');flatten();const sections=data.notebooks.reduce((n,b)=>n+(b.sections||[]).length,0);$('#bookCount').textContent=data.notebooks.length;$('#sectionCount').textContent=sections;$('#resourceCount').textContent=allItems.length;renderBooks();}catch(e){$('#books').innerHTML=`<div class="error">تعذّر تحميل ملف المحتوى الأصلي. تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.<br><small>${esc(e.message)}</small><br><a href="${DATA_URL}" target="_blank">فتح ملف البيانات الأصلي</a></div>`}}
+$('#search').addEventListener('input',e=>renderBooks(e.target.value));
+$('#closeReader').onclick=closeReader;$('#closeViewer').onclick=closeViewer;
+$('#viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeViewer()});
+$('#reader').addEventListener('click',e=>{if(e.target.id==='reader')closeReader()});
+$('#openBag').onclick=()=>{$('#heroArt').classList.toggle('open');$('#suitcase').classList.toggle('open');$('#books').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#allBtn').onclick=()=>$('#books').scrollIntoView({behavior:'smooth'});
+$('#soundBtn').onclick=()=>{const a=$('#soundBtn');a.textContent=a.textContent.includes('الصوت')?'♫ الصوت متاح عند إضافة ملف صوتي':'♫ الصوت'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeReader()}});
+init();
+</script></body></html>
